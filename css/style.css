@@ -36,7 +36,7 @@ button {
 }
 
 .page {
-  max-width: 760px;
+  max-width: 860px;
   margin: 0 auto;
   padding: 0 16px 64px;
 }
@@ -534,4 +534,71 @@ button {
 .box input::placeholder {
   color: var(--line);
   font-weight: 400;
+}
+
+/* ---------- Form demo next to each exercise ---------- */
+.card-body.with-media {
+  display: grid;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+@media (min-width: 640px) {
+  .card-body.with-media {
+    grid-template-columns: 250px 1fr;
+    align-items: start;
+  }
+}
+
+.media {
+  display: grid;
+  gap: 10px;
+}
+
+.demo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  aspect-ratio: 3 / 2;
+}
+
+.demo .frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Start photo stays, end photo fades in and out on top of it. */
+.demo .end {
+  animation: demo-move 2.6s ease-in-out infinite;
+}
+
+@keyframes demo-move {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  50%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.demo figcaption {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: rgba(9, 9, 11, 0.75);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
 }

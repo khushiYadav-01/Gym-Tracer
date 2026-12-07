@@ -1,6 +1,7 @@
 import { DAYS } from './data.js'
 import { getSets, lastSession, today, getExercise, dayExercises, hiddenCount } from './store.js'
 import { niceDate, setText, escapeHtml } from './format.js'
+import { demo } from './media.js'
 
 const TYPE_LABEL = {
   weight: 'Weight × Reps',
@@ -60,19 +61,25 @@ function exerciseCard(exId, index, state) {
   const extra = state.extraSets[exId] ?? 0
   const count = Math.max(MIN_SETS, saved.length) + extra
   const rows = Array.from({ length: count }, (_, i) => setRow(exId, ex, saved[i], i)).join('')
+  const media = demo(ex)
   return `
     <article class="card">
       <div class="card-head">
         <h3><span class="num">${index + 1}</span>${escapeHtml(ex.name)}</h3>
         <span class="tag">${TYPE_LABEL[ex.type]}</span>
       </div>
-      ${lastTime(exId, ex, state.date)}
-      <div class="sets">${rows}</div>
-      <div class="card-actions">
-        <button class="link" data-add-set="${exId}">+ Add set</button>
-        <button class="danger" data-remove-ex="${exId}">Remove</button>
+      <div class="card-body ${media ? 'with-media' : ''}">
+        ${media ? `<div class="media">${media}</div>` : ''}
+        <div>
+          ${lastTime(exId, ex, state.date)}
+          <div class="sets">${rows}</div>
+          <div class="card-actions">
+            <button class="link" data-add-set="${exId}">+ Add set</button>
+            <button class="danger" data-remove-ex="${exId}">Remove</button>
+          </div>
+          ${formTips(ex)}
+        </div>
       </div>
-      ${formTips(ex)}
     </article>`
 }
 
