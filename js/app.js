@@ -1,5 +1,6 @@
 import { workoutView } from './workout.js'
 import { historyView } from './history.js'
+import { progressView } from './progress.js'
 import { setValue, deleteSession, today } from './store.js'
 import { niceDate } from './format.js'
 
@@ -8,6 +9,7 @@ const state = {
   dayId: 1,
   date: today(),
   extraSets: {}, // extra empty set rows added with "+ Add set", per exercise
+  progressEx: null, // exercise shown on the Progress page
 }
 
 const viewEl = document.getElementById('view')
@@ -16,7 +18,7 @@ const navEl = document.getElementById('nav')
 const views = {
   workout: () => workoutView(state),
   history: () => historyView(),
-  progress: () => `<p class="muted">Your progress charts will show here.</p>`,
+  progress: () => progressView(state),
 }
 
 function render() {
@@ -75,6 +77,11 @@ viewEl.addEventListener('input', (e) => {
 })
 
 viewEl.addEventListener('change', (e) => {
+  if (e.target.id === 'progress-exercise') {
+    state.progressEx = e.target.value
+    render()
+    return
+  }
   if (e.target.id === 'workout-date' && e.target.value) {
     state.date = e.target.value > today() ? today() : e.target.value
     state.extraSets = {}

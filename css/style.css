@@ -390,3 +390,57 @@ button {
 .danger:hover {
   color: var(--danger);
 }
+
+/* ---------- Progress ---------- */
+.select {
+  width: 100%;
+  max-width: 340px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  border: 1px solid var(--card-2);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--card);
+}
+
+.stat small {
+  display: block;
+  color: var(--dim);
+  font-size: 11px;
+}
+
+.stat strong {
+  font-size: 17px;
+}
+
+.stat .up {
+  color: var(--accent);
+}
+
+.stat .down {
+  color: var(--danger);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart text {
+  fill: var(--dim);
+  font-size: 11px;
+}
