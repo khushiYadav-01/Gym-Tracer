@@ -2,6 +2,7 @@ import { DAYS } from './data.js'
 import { getSets, lastSession, today, getExercise, dayExercises, hiddenCount } from './store.js'
 import { niceDate, setText, escapeHtml } from './format.js'
 import { demo } from './media.js'
+import { muscleMap } from './muscles.js'
 
 const TYPE_LABEL = {
   weight: 'Weight × Reps',
@@ -61,7 +62,7 @@ function exerciseCard(exId, index, state) {
   const extra = state.extraSets[exId] ?? 0
   const count = Math.max(MIN_SETS, saved.length) + extra
   const rows = Array.from({ length: count }, (_, i) => setRow(exId, ex, saved[i], i)).join('')
-  const media = demo(ex)
+  const media = demo(ex) + muscleMap(ex)
   return `
     <article class="card">
       <div class="card-head">

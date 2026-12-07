@@ -560,7 +560,7 @@ button {
   margin: 0;
   overflow: hidden;
   border-radius: 12px;
-  background: #fff;
+  background: var(--card-2);
   aspect-ratio: 3 / 2;
 }
 
@@ -601,4 +601,88 @@ button {
   color: var(--accent);
   font-size: 11px;
   font-weight: 600;
+}
+
+/* ---------- Target muscle diagram ---------- */
+.muscles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: var(--bg);
+}
+
+.muscles svg {
+  flex-shrink: 0;
+  width: 128px;
+  height: auto;
+}
+
+.muscles .body {
+  fill: #27272a;
+}
+
+.muscles .muscle {
+  fill: #3f3f46;
+}
+
+.muscles .muscle.assist {
+  fill: #4d7c0f;
+}
+
+.muscles .muscle.target {
+  fill: var(--accent);
+  animation: muscle-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes muscle-pulse {
+  50% {
+    fill: #d9f99d;
+  }
+}
+
+.muscles text {
+  fill: var(--dim);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.muscle-text {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.muscle-text p {
+  margin: 0 0 8px;
+}
+
+.muscle-text p:last-child {
+  margin: 0;
+}
+
+.muscle-text strong {
+  display: block;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.dot {
+  float: left;
+  width: 8px;
+  height: 8px;
+  margin: 4px 6px 0 0;
+  border-radius: 50%;
+}
+
+.dot.target {
+  background: var(--accent);
+}
+
+.dot.assist {
+  background: #4d7c0f;
+}
+
+.muscle-text p {
+  overflow: hidden;
 }

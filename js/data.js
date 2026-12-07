@@ -41,12 +41,15 @@ export const DAYS = [
 
 // type: 'weight' = kg + reps, 'reps' = reps only, 'time' = duration (unit says sec or min)
 // tips: how to do it right. avoid: the most common mistake.
+// target: main muscles worked. assist: muscles that help. (Names match muscles.js.)
 // demo: folder of this exercise's photos in free-exercise-db (see media.js).
 export const EXERCISES = {
   // ---------- Chest ----------
   'db-incline-press': {
     name: 'D/B Incline Press',
     demo: 'Incline_Dumbbell_Press',
+    target: ['chest'],
+    assist: ['shoulders', 'triceps'],
     type: 'weight',
     tips: [
       'Set the bench to 30–45°. Feet flat, shoulder blades squeezed back and down.',
@@ -58,6 +61,8 @@ export const EXERCISES = {
   'db-bench-press': {
     name: 'D/B Bench Press',
     demo: 'Dumbbell_Bench_Press',
+    target: ['chest'],
+    assist: ['shoulders', 'triceps'],
     type: 'weight',
     tips: [
       'Lie flat with feet planted and a small natural arch in the lower back.',
@@ -69,6 +74,8 @@ export const EXERCISES = {
   'pec-dec-fly': {
     name: 'Pec-Dec Fly',
     demo: 'Butterfly',
+    target: ['chest'],
+    assist: ['shoulders'],
     type: 'weight',
     tips: [
       'Adjust the seat so the handles are at chest height.',
@@ -80,6 +87,8 @@ export const EXERCISES = {
   'mc-chest-press': {
     name: 'M/C Chest Press',
     demo: 'Leverage_Chest_Press',
+    target: ['chest'],
+    assist: ['shoulders', 'triceps'],
     type: 'weight',
     tips: [
       'Set the seat so the handles line up with the middle of your chest.',
@@ -91,6 +100,8 @@ export const EXERCISES = {
   'cable-push-down': {
     name: 'Cable Push Down',
     demo: 'Triceps_Pushdown',
+    target: ['triceps'],
+    assist: [],
     type: 'weight',
     tips: [
       'Stand tall, lean forward slightly and pin your elbows to your sides.',
@@ -102,6 +113,8 @@ export const EXERCISES = {
   'cable-overhead-extension': {
     name: 'Cable Overhead Extension',
     demo: 'Cable_Rope_Overhead_Triceps_Extension',
+    target: ['triceps'],
+    assist: [],
     type: 'weight',
     tips: [
       'Face away from the cable with the rope behind your head and a staggered stance.',
@@ -115,6 +128,8 @@ export const EXERCISES = {
   'lat-pulldown': {
     name: 'Lat Pulldown',
     demo: 'Wide-Grip_Lat_Pulldown',
+    target: ['lats'],
+    assist: ['biceps', 'rearDelts'],
     type: 'weight',
     tips: [
       'Grip slightly wider than shoulders and lock your thighs under the pad.',
@@ -126,6 +141,8 @@ export const EXERCISES = {
   'seated-cable-row': {
     name: 'Seated Cable Row',
     demo: 'Seated_Cable_Rows',
+    target: ['lats', 'traps'],
+    assist: ['biceps', 'rearDelts'],
     type: 'weight',
     tips: [
       'Sit tall with a slight bend in the knees and your chest up.',
@@ -137,6 +154,8 @@ export const EXERCISES = {
   'barbell-row': {
     name: 'Bent-Over Barbell Row',
     demo: 'Bent_Over_Barbell_Row',
+    target: ['lats', 'traps'],
+    assist: ['biceps', 'lowerBack'],
     type: 'weight',
     tips: [
       'Hinge at the hips with a flat back, torso at about 45°.',
@@ -148,6 +167,8 @@ export const EXERCISES = {
   'db-one-arm-row': {
     name: 'One-Arm D/B Row',
     demo: 'One-Arm_Dumbbell_Row',
+    target: ['lats'],
+    assist: ['biceps', 'traps'],
     type: 'weight',
     tips: [
       'Put one knee and hand on a bench and keep your back flat.',
@@ -159,6 +180,8 @@ export const EXERCISES = {
   'face-pull': {
     name: 'Face Pull',
     demo: 'Face_Pull',
+    target: ['rearDelts', 'traps'],
+    assist: [],
     type: 'weight',
     tips: [
       'Set the rope at upper-chest to face height and step back.',
@@ -170,6 +193,8 @@ export const EXERCISES = {
   'back-extension': {
     name: 'Back Extension',
     demo: 'Hyperextensions_Back_Extensions',
+    target: ['lowerBack'],
+    assist: ['glutes', 'hamstrings'],
     type: 'reps',
     tips: [
       'Set the pad just below your hip bones so you can bend freely.',
@@ -183,6 +208,8 @@ export const EXERCISES = {
   'db-shoulder-press': {
     name: 'D/B Shoulder Press',
     demo: 'Dumbbell_Shoulder_Press',
+    target: ['shoulders'],
+    assist: ['triceps', 'traps'],
     type: 'weight',
     tips: [
       'Sit with back support and hold the dumbbells at ear level, palms forward.',
@@ -194,6 +221,8 @@ export const EXERCISES = {
   'mc-shoulder-press': {
     name: 'M/C Shoulder Press',
     demo: 'Machine_Shoulder_Military_Press',
+    target: ['shoulders'],
+    assist: ['triceps', 'traps'],
     type: 'weight',
     tips: [
       'Set the seat so the handles start at about shoulder height.',
@@ -205,6 +234,8 @@ export const EXERCISES = {
   'db-lateral-raise': {
     name: 'D/B Lateral Raise',
     demo: 'Side_Lateral_Raise',
+    target: ['shoulders'],
+    assist: ['traps'],
     type: 'weight',
     tips: [
       'Stand tall with a slight bend in the elbows.',
@@ -216,6 +247,8 @@ export const EXERCISES = {
   'db-front-raise': {
     name: 'D/B Front Raise',
     demo: 'Front_Dumbbell_Raise',
+    target: ['shoulders'],
+    assist: ['chest'],
     type: 'weight',
     tips: [
       'Hold the dumbbells in front of your thighs, palms facing you.',
@@ -227,6 +260,8 @@ export const EXERCISES = {
   'reverse-pec-dec': {
     name: 'Reverse Pec-Dec Fly',
     demo: 'Reverse_Machine_Flyes',
+    target: ['rearDelts'],
+    assist: ['traps'],
     type: 'weight',
     tips: [
       'Face the machine with your chest on the pad and handles at shoulder height.',
@@ -238,6 +273,8 @@ export const EXERCISES = {
   'db-shrug': {
     name: 'D/B Shrug',
     demo: 'Dumbbell_Shrug',
+    target: ['traps'],
+    assist: ['forearms'],
     type: 'weight',
     tips: [
       'Stand tall with the dumbbells at your sides and arms straight.',
@@ -251,6 +288,8 @@ export const EXERCISES = {
   squat: {
     name: 'Squats',
     demo: 'Barbell_Squat',
+    target: ['quads', 'glutes'],
+    assist: ['hamstrings', 'lowerBack', 'calves'],
     type: 'weight',
     tips: [
       'Feet shoulder-width apart, toes slightly out, chest up and core braced.',
@@ -262,6 +301,8 @@ export const EXERCISES = {
   'walking-lunge': {
     name: 'Walking Lunges',
     demo: 'Dumbbell_Lunges',
+    target: ['quads', 'glutes'],
+    assist: ['hamstrings', 'calves'],
     type: 'weight',
     tips: [
       'Take a long step and lower until both knees are at about 90°.',
@@ -273,6 +314,8 @@ export const EXERCISES = {
   'leg-press': {
     name: 'Leg Press',
     demo: 'Leg_Press',
+    target: ['quads'],
+    assist: ['glutes', 'hamstrings'],
     type: 'weight',
     tips: [
       'Place your feet shoulder-width apart in the middle of the platform.',
@@ -284,6 +327,8 @@ export const EXERCISES = {
   'leg-extension': {
     name: 'Leg Extension',
     demo: 'Leg_Extensions',
+    target: ['quads'],
+    assist: [],
     type: 'weight',
     tips: [
       'Line up your knees with the machine pivot and set the pad above the ankles.',
@@ -295,6 +340,8 @@ export const EXERCISES = {
   'leg-curl': {
     name: 'Leg Curl',
     demo: 'Lying_Leg_Curls',
+    target: ['hamstrings'],
+    assist: ['calves'],
     type: 'weight',
     tips: [
       'Set the pad just above your heels and keep your hips pressed down.',
@@ -306,6 +353,8 @@ export const EXERCISES = {
   'calf-raise': {
     name: 'Calf Raise',
     demo: 'Standing_Calf_Raises',
+    target: ['calves'],
+    assist: [],
     type: 'weight',
     tips: [
       'Stand with the balls of your feet on the edge and heels hanging off.',
@@ -319,6 +368,8 @@ export const EXERCISES = {
   'cable-bicep-curl': {
     name: 'Cable Bicep Curl',
     demo: 'Standing_Biceps_Cable_Curl',
+    target: ['biceps'],
+    assist: ['forearms'],
     type: 'weight',
     tips: [
       'Stand tall facing the low pulley with elbows pinned to your sides.',
@@ -330,6 +381,8 @@ export const EXERCISES = {
   'mc-preacher-curl': {
     name: 'M/C Preacher Curl',
     demo: 'Machine_Preacher_Curls',
+    target: ['biceps'],
+    assist: ['forearms'],
     type: 'weight',
     tips: [
       'Set the seat so your armpits rest on top of the pad.',
@@ -341,6 +394,8 @@ export const EXERCISES = {
   'cable-reverse-curl': {
     name: 'Cable Reverse Curl',
     demo: 'Reverse_Cable_Curl',
+    target: ['forearms'],
+    assist: ['biceps'],
     type: 'weight',
     tips: [
       'Hold the bar with palms facing down, hands shoulder-width apart.',
@@ -352,6 +407,8 @@ export const EXERCISES = {
   'db-double-arm-extension': {
     name: 'D/B Double Arm Extension',
     demo: 'Standing_Dumbbell_Triceps_Extension',
+    target: ['triceps'],
+    assist: [],
     type: 'weight',
     tips: [
       'Hold one dumbbell with both hands overhead, arms straight.',
@@ -363,6 +420,8 @@ export const EXERCISES = {
   'skull-crusher': {
     name: 'Skull Crushers',
     demo: 'EZ-Bar_Skullcrusher',
+    target: ['triceps'],
+    assist: [],
     type: 'weight',
     tips: [
       'Lie on a bench with the bar held over your chest, arms straight.',
@@ -376,6 +435,8 @@ export const EXERCISES = {
   'warm-up': {
     name: 'Warm Up',
     demo: 'Walking_Treadmill',
+    target: ['quads', 'calves'],
+    assist: ['glutes', 'hamstrings'],
     type: 'time',
     unit: 'min',
     tips: [
@@ -388,6 +449,8 @@ export const EXERCISES = {
   plank: {
     name: 'Plank',
     demo: 'Plank',
+    target: ['abs'],
+    assist: ['obliques', 'shoulders', 'lowerBack'],
     type: 'time',
     unit: 'sec',
     tips: [
@@ -400,6 +463,8 @@ export const EXERCISES = {
   'leg-raise': {
     name: 'Leg Raise',
     demo: 'Flat_Bench_Lying_Leg_Raise',
+    target: ['abs'],
+    assist: ['obliques', 'quads'],
     type: 'reps',
     tips: [
       'Lie flat with hands under your hips and legs straight.',
@@ -411,6 +476,8 @@ export const EXERCISES = {
   'russian-twist': {
     name: 'Russian Twist',
     demo: 'Russian_Twist',
+    target: ['obliques'],
+    assist: ['abs'],
     type: 'reps',
     tips: [
       'Sit with knees bent, lean back slightly and keep your chest up.',
@@ -422,6 +489,8 @@ export const EXERCISES = {
   'mountain-climber': {
     name: 'Mountain Climber',
     demo: 'Mountain_Climbers',
+    target: ['abs'],
+    assist: ['shoulders', 'quads', 'obliques'],
     type: 'reps',
     tips: [
       'Start in a high plank with hands under your shoulders.',
@@ -433,6 +502,8 @@ export const EXERCISES = {
   'side-plank': {
     name: 'Side Plank',
     demo: 'Side_Bridge',
+    target: ['obliques'],
+    assist: ['abs', 'shoulders', 'glutes'],
     type: 'time',
     unit: 'sec',
     tips: [
