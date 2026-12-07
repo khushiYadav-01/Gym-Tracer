@@ -5,6 +5,8 @@ A simple website to log gym workouts and see progress over time. It is modelled 
 ## Features
 
 - **Six workout days** — Chest, Back, Shoulder, Legs, Arms and Core, each with its recommended exercises.
+- **Form demo** — an animated start-to-end photo of the correct form beside every exercise.
+- **Target muscles** — a front and back body diagram that highlights the muscles each exercise works.
 - **Form tips** — step-by-step cues and the most common mistake for every exercise.
 - **Log weight and reps** — per set, for any date. Entries save automatically.
 - **Last-time hint** — each exercise shows what you lifted in the previous session.
@@ -16,6 +18,10 @@ A simple website to log gym workouts and see progress over time. It is modelled 
 ## How data is stored
 
 Everything is saved in the browser's `localStorage` on your device. There is no server, account or database, so the site costs nothing to run. Use the Backup section on the History page to keep a copy or move to another device.
+
+## Credits
+
+Exercise demo photos are from the public-domain [free-exercise-db](https://github.com/yuhonas/free-exercise-db) project and load from the jsDelivr CDN, so they need an internet connection.
 
 ## Run locally
 
@@ -39,6 +45,8 @@ css/style.css     all styles
 js/data.js        days, exercises and form tips
 js/store.js       saving and reading data (localStorage)
 js/workout.js     workout page
+js/media.js       form demo photos
+js/muscles.js     target muscle diagram
 js/history.js     history page and backup
 js/progress.js    progress page and chart
 js/format.js      date and text helpers
