@@ -55,6 +55,14 @@ viewEl.addEventListener('click', (e) => {
     return
   }
 
+  const play = e.target.closest('[data-demo-toggle]')
+  if (play) {
+    const playing = play.closest('.demo').classList.toggle('playing')
+    play.textContent = playing ? '❚❚ Pause' : '▶ Play'
+    play.setAttribute('aria-pressed', String(playing))
+    return
+  }
+
   const addSet = e.target.closest('[data-add-set]')
   if (addSet) {
     const exId = addSet.dataset.addSet

@@ -572,9 +572,32 @@ button {
   object-fit: cover;
 }
 
-/* Start photo stays, end photo fades in and out on top of it. */
+/* Paused by default: only the start photo shows. While playing, the end photo
+   fades in and out on top of it. */
 .demo .end {
+  opacity: 0;
+}
+
+.demo.playing .end {
   animation: demo-move 2.6s ease-in-out infinite;
+}
+
+.demo .play {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.demo .play:hover {
+  background: #bef264;
 }
 
 @keyframes demo-move {
@@ -633,6 +656,10 @@ button {
 
 .muscles .muscle.target {
   fill: var(--accent);
+}
+
+/* The target muscle pulses only while the demo above it is playing. */
+.demo.playing ~ .muscles .muscle.target {
   animation: muscle-pulse 2.6s ease-in-out infinite;
 }
 
