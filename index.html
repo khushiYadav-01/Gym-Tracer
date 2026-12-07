@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content="Log your gym workouts, see form tips and track progress over time." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Gym Tracker</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <h1 class="brand">Gym <span>Tracker</span></h1>
+        <nav class="nav" id="nav">
+          <button data-view="workout">Workout</button>
+          <button data-view="history">History</button>
+          <button data-view="progress">Progress</button>
+        </nav>
+      </header>
+      <main id="view"></main>
+    </div>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
