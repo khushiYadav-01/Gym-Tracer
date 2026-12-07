@@ -141,3 +141,46 @@ export function restoreDay(dayId) {
   delete data.hidden[dayId]
   return persist()
 }
+
+// ---------- Backup ----------
+
+export function exportData() {
+  return JSON.stringify({ app: 'gym-tracker', version: 1, exportedAt: new Date().toISOString(), ...data }, null, 2)
+}
+
+const num = (v) => (v === '' || v == null || !(Number(v) >= 0) ? '' : String(v))
+
+// Replace everything with the contents of a backup file.
+// Returns the number of sessions restored, or throws if the file is not a backup.
+export function importData(text) {
+  const input = JSON.parse(text)
+  if (!input || typeof input.logs !== 'object' || Array.isArray(input.logs)) throw new Error('Not a Gym Tracker backup')
+
+  const logs = {}
+  for (const [date, day] of Object.entries(input.logs)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !day || typeof day !== 'object') continue
+    for (const [exId, sets] of Object.entries(day)) {
+      if (!Array.isArray(sets)) continue
+      const clean = sets.map((s) => ({ w: num(s?.w), r: num(s?.r) }))
+      if (clean.some(isFilled)) (logs[date] ??= {})[exId] = clean
+    }
+  }
+
+  const custom = {}
+  for (const [id, ex] of Object.entries(input.custom ?? {})) {
+    const dayId = Number(ex?.dayId)
+    if (typeof ex?.name !== 'string' || !['weight', 'reps', 'time'].includes(ex.type) || !DAYS.some((d) => d.id === dayId)) continue
+    custom[id] = { name: ex.name.slice(0, 40), type: ex.type, dayId, ...(ex.type === 'time' ? { unit: 'sec' } : {}) }
+  }
+
+  const hidden = {}
+  for (const [dayId, ids] of Object.entries(input.hidden ?? {})) {
+    if (Array.isArray(ids)) hidden[dayId] = ids.filter((id) => typeof id === 'string')
+  }
+
+  data.logs = logs
+  data.custom = custom
+  data.hidden = hidden
+  persist()
+  return Object.keys(logs).length
+}

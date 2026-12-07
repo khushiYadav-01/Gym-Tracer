@@ -39,15 +39,34 @@ function sessionCard(date) {
     </article>`
 }
 
+// Your data lives only in this browser, so a backup file is the way to keep or move it.
+function backupCard(hasData) {
+  return `
+    <article class="card backup">
+      <h3>Backup</h3>
+      <p class="muted">Your workouts are stored only in this browser. Download a backup file to keep them safe or to move them to another phone or laptop.</p>
+      <div class="backup-actions">
+        <button class="primary" data-export ${hasData ? '' : 'disabled'}>Download backup</button>
+        <label class="ghost">
+          Restore from backup
+          <input type="file" id="import-file" accept="application/json,.json" hidden />
+        </label>
+      </div>
+      <p class="save-note" id="backup-note"></p>
+    </article>`
+}
+
 export function historyView() {
   const dates = sessionDates()
   if (!dates.length) {
     return `
       <h2 class="section-title">History</h2>
-      <div class="empty">No workouts logged yet. Enter your weights on the Workout page and they will show up here.</div>`
+      <div class="empty">No workouts logged yet. Enter your weights on the Workout page and they will show up here.</div>
+      ${backupCard(false)}`
   }
   return `
     <h2 class="section-title">History</h2>
     <p class="muted">${dates.length} session${dates.length === 1 ? '' : 's'} logged</p>
-    <div class="cards" style="margin-top:12px">${dates.map(sessionCard).join('')}</div>`
+    <div class="cards" style="margin-top:12px">${dates.map(sessionCard).join('')}</div>
+    ${backupCard(true)}`
 }

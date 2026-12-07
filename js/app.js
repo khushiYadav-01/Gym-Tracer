@@ -1,7 +1,18 @@
 import { workoutView } from './workout.js'
 import { historyView } from './history.js'
 import { progressView } from './progress.js'
-import { setValue, deleteSession, today, getExercise, addExercise, hideExercise, restoreDay } from './store.js'
+import {
+  setValue,
+  deleteSession,
+  today,
+  getExercise,
+  addExercise,
+  hideExercise,
+  restoreDay,
+  exportData,
+  importData,
+  sessionDates,
+} from './store.js'
 import { niceDate } from './format.js'
 
 const state = {
@@ -70,6 +81,16 @@ viewEl.addEventListener('click', (e) => {
     return
   }
 
+  if (e.target.closest('[data-export]')) {
+    const url = URL.createObjectURL(new Blob([exportData()], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `gym-tracker-backup-${today()}.json`
+    link.click()
+    URL.revokeObjectURL(url)
+    return
+  }
+
   const del = e.target.closest('[data-delete-session]')
   if (del) {
     const date = del.dataset.deleteSession
@@ -104,7 +125,33 @@ viewEl.addEventListener('submit', (e) => {
   render()
 })
 
+async function restoreBackup(file) {
+  const showNote = (text, isError) => {
+    const note = document.getElementById('backup-note')
+    if (!note) return
+    note.textContent = text
+    note.classList.toggle('error', isError)
+  }
+  const existing = sessionDates().length
+  if (existing && !confirm(`Restoring replaces the ${existing} session${existing === 1 ? '' : 's'} saved in this browser. Continue?`)) return
+  try {
+    const count = importData(await file.text())
+    state.progressEx = null
+    render()
+    showNote(`Restored ${count} session${count === 1 ? '' : 's'} from the backup.`, false)
+  } catch {
+    showNote('That file is not a Gym Tracker backup, so nothing was changed.', true)
+  }
+}
+
 viewEl.addEventListener('change', (e) => {
+  if (e.target.id === 'import-file') {
+    const file = e.target.files[0]
+    e.target.value = ''
+    if (file) restoreBackup(file)
+    return
+  }
+
   if (e.target.id === 'progress-exercise') {
     state.progressEx = e.target.value
     render()

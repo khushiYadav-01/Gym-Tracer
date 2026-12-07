@@ -491,3 +491,41 @@ button {
   color: var(--accent-ink);
   font-weight: 600;
 }
+
+/* ---------- Backup ---------- */
+.backup {
+  margin-top: 20px;
+}
+
+.backup h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.backup p {
+  margin: 0;
+}
+
+.backup-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 6px;
+}
+
+.primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ghost {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghost:hover {
+  border-color: var(--muted);
+}
