@@ -62,3 +62,30 @@ export function lastSession(exId, beforeDate) {
   const date = dates[dates.length - 1]
   return { date, sets: data.logs[date][exId].filter(isFilled) }
 }
+
+// ---------- History ----------
+
+// Dates that have at least one entry, newest first.
+export function sessionDates() {
+  return Object.keys(data.logs).sort().reverse()
+}
+
+// [{ exId, sets }] for one date, filled sets only.
+export function getSession(date) {
+  return Object.entries(data.logs[date] ?? {})
+    .map(([exId, sets]) => ({ exId, sets: sets.filter(isFilled) }))
+    .filter((entry) => entry.sets.length)
+}
+
+export function deleteSession(date) {
+  delete data.logs[date]
+  return persist()
+}
+
+// Every session of one exercise, oldest first: [{ date, sets }]
+export function exerciseHistory(exId) {
+  return Object.keys(data.logs)
+    .sort()
+    .map((date) => ({ date, sets: (data.logs[date][exId] ?? []).filter(isFilled) }))
+    .filter((entry) => entry.sets.length)
+}

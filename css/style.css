@@ -337,3 +337,56 @@ button {
 .link:hover {
   color: var(--text);
 }
+
+/* ---------- History ---------- */
+.section-title {
+  margin: 4px 0 2px;
+  font-size: 18px;
+}
+
+.empty {
+  margin-top: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 28px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.session-days {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rows {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--card-2);
+  padding: 7px 0;
+  font-size: 14px;
+}
+
+.rows li span:last-child {
+  color: var(--muted);
+  text-align: right;
+}
+
+.danger {
+  border: 0;
+  padding: 4px 0;
+  background: none;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.danger:hover {
+  color: var(--danger);
+}

@@ -1,5 +1,7 @@
 import { workoutView } from './workout.js'
-import { setValue, today } from './store.js'
+import { historyView } from './history.js'
+import { setValue, deleteSession, today } from './store.js'
+import { niceDate } from './format.js'
 
 const state = {
   view: 'workout',
@@ -13,7 +15,7 @@ const navEl = document.getElementById('nav')
 
 const views = {
   workout: () => workoutView(state),
-  history: () => `<p class="muted">Your past sessions will show here.</p>`,
+  history: () => historyView(),
   progress: () => `<p class="muted">Your progress charts will show here.</p>`,
 }
 
@@ -45,6 +47,16 @@ viewEl.addEventListener('click', (e) => {
     const exId = addSet.dataset.addSet
     state.extraSets[exId] = (state.extraSets[exId] ?? 0) + 1
     render()
+    return
+  }
+
+  const del = e.target.closest('[data-delete-session]')
+  if (del) {
+    const date = del.dataset.deleteSession
+    if (confirm(`Delete the session of ${niceDate(date)}? This cannot be undone.`)) {
+      deleteSession(date)
+      render()
+    }
   }
 })
 
