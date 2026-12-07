@@ -1,13 +1,14 @@
-import { DAYS, EXERCISES } from './data.js'
-import { sessionDates, getSession } from './store.js'
+import { DAYS } from './data.js'
+import { sessionDates, getSession, getExercise, allDayExercises } from './store.js'
 import { niceDate, setText, escapeHtml } from './format.js'
 
 // Which training days a session covered, e.g. "Chest" or "Chest + Arms".
 function dayNames(entries) {
   const ids = new Set(entries.map((e) => e.exId))
-  const names = DAYS.filter((d) => d.exercises.some((id) => ids.has(id)))
+  const matches = (d) => allDayExercises(d.id).filter((id) => ids.has(id)).length
+  const names = DAYS.filter((d) => matches(d) > 0)
     // A shared exercise (Cable Push Down) should not label a Chest session as Arms too.
-    .filter((d, _, all) => all.length === 1 || d.exercises.filter((id) => ids.has(id)).length > 1)
+    .filter((d, _, all) => all.length === 1 || matches(d) > 1)
     .map((d) => d.name)
   return names.join(' + ')
 }
@@ -19,7 +20,7 @@ function sessionCard(date) {
   const setCount = entries.reduce((n, e) => n + e.sets.length, 0)
   const rows = entries
     .map(({ exId, sets }) => {
-      const ex = EXERCISES[exId]
+      const ex = getExercise(exId)
       if (!ex) return ''
       return `<li><span>${escapeHtml(ex.name)}</span><span>${sets.map((s) => setText(ex, s)).join(' · ')}</span></li>`
     })

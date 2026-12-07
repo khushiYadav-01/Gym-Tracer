@@ -1,5 +1,5 @@
-import { DAYS, EXERCISES } from './data.js'
-import { exerciseHistory } from './store.js'
+import { DAYS } from './data.js'
+import { exerciseHistory, getExercise, allDayExercises } from './store.js'
 import { niceDate, setText, escapeHtml } from './format.js'
 
 // What we chart for each exercise type: the best set of the session.
@@ -74,10 +74,10 @@ function lineChart(points, unit) {
 
 function exerciseSelect(selected) {
   const groups = DAYS.map((day) => {
-    const options = day.exercises
+    const options = allDayExercises(day.id)
       .map((id) => {
         const count = exerciseHistory(id).length
-        return `<option value="${id}" ${id === selected ? 'selected' : ''}>${escapeHtml(EXERCISES[id].name)}${count ? ` (${count})` : ''}</option>`
+        return `<option value="${id}" ${id === selected ? 'selected' : ''}>${escapeHtml(getExercise(id).name)}${count ? ` (${count})` : ''}</option>`
       })
       .join('')
     return `<optgroup label="Day ${day.id} · ${day.name}">${options}</optgroup>`
@@ -88,15 +88,15 @@ function exerciseSelect(selected) {
 // Open on an exercise that already has data, if there is one.
 export function defaultExercise() {
   for (const day of DAYS) {
-    const id = day.exercises.find((exId) => exerciseHistory(exId).length)
+    const id = allDayExercises(day.id).find((exId) => exerciseHistory(exId).length)
     if (id) return id
   }
   return DAYS[0].exercises[0]
 }
 
 export function progressView(state) {
-  const exId = EXERCISES[state.progressEx] ? state.progressEx : defaultExercise()
-  const ex = EXERCISES[exId]
+  const exId = getExercise(state.progressEx) ? state.progressEx : defaultExercise()
+  const ex = getExercise(exId)
   const m = metric(ex)
   const history = exerciseHistory(exId)
   const points = history.map((h) => ({ date: h.date, value: Math.max(...h.sets.map(m.value)) }))

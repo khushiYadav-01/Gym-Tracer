@@ -1,18 +1,28 @@
 // All workout data lives in this browser's localStorage. Nothing is sent to a server.
 //
-// Shape: { logs: { 'YYYY-MM-DD': { exerciseId: [{ w: '5', r: '12' }, ...] } } }
+// Shape: {
+//   logs:   { 'YYYY-MM-DD': { exerciseId: [{ w: '5', r: '12' }, ...] } },
+//   custom: { exerciseId: { name, type, unit, dayId } },   exercises you added
+//   hidden: { dayId: [exerciseId, ...] },                  exercises you removed from a day
+// }
 // For 'reps' and 'time' exercises only `r` is used (reps, seconds or minutes).
+
+import { DAYS, EXERCISES } from './data.js'
 
 const KEY = 'gym-tracker-v1'
 
 function read() {
   try {
     const data = JSON.parse(localStorage.getItem(KEY))
-    if (data && typeof data.logs === 'object') return data
+    if (data && typeof data.logs === 'object') {
+      data.custom ??= {}
+      data.hidden ??= {}
+      return data
+    }
   } catch {
     // Unreadable or blocked storage: start empty.
   }
-  return { logs: {} }
+  return { logs: {}, custom: {}, hidden: {} }
 }
 
 const data = read()
@@ -88,4 +98,46 @@ export function exerciseHistory(exId) {
     .sort()
     .map((date) => ({ date, sets: (data.logs[date][exId] ?? []).filter(isFilled) }))
     .filter((entry) => entry.sets.length)
+}
+
+// ---------- Exercise list (built-in + your own) ----------
+
+export function getExercise(exId) {
+  return EXERCISES[exId] ?? data.custom[exId] ?? null
+}
+
+// Every exercise that belongs to a day, including ones removed from view.
+export function allDayExercises(dayId) {
+  const builtIn = DAYS.find((d) => d.id === dayId)?.exercises ?? []
+  const added = Object.keys(data.custom).filter((id) => data.custom[id].dayId === dayId)
+  return [...builtIn, ...added]
+}
+
+// The exercises shown on the Workout page for a day.
+export function dayExercises(dayId) {
+  const hidden = data.hidden[dayId] ?? []
+  return allDayExercises(dayId).filter((id) => !hidden.includes(id))
+}
+
+export function hiddenCount(dayId) {
+  return (data.hidden[dayId] ?? []).length
+}
+
+export function addExercise(dayId, name, type) {
+  const id = `custom-${Date.now().toString(36)}`
+  data.custom[id] = { name, type, dayId, ...(type === 'time' ? { unit: 'sec' } : {}) }
+  persist()
+  return id
+}
+
+// Removing only hides the exercise from the day; logged sessions are kept.
+export function hideExercise(dayId, exId) {
+  const hidden = (data.hidden[dayId] ??= [])
+  if (!hidden.includes(exId)) hidden.push(exId)
+  return persist()
+}
+
+export function restoreDay(dayId) {
+  delete data.hidden[dayId]
+  return persist()
 }

@@ -1,7 +1,7 @@
 import { workoutView } from './workout.js'
 import { historyView } from './history.js'
 import { progressView } from './progress.js'
-import { setValue, deleteSession, today } from './store.js'
+import { setValue, deleteSession, today, getExercise, addExercise, hideExercise, restoreDay } from './store.js'
 import { niceDate } from './format.js'
 
 const state = {
@@ -52,6 +52,24 @@ viewEl.addEventListener('click', (e) => {
     return
   }
 
+  const remove = e.target.closest('[data-remove-ex]')
+  if (remove) {
+    const exId = remove.dataset.removeEx
+    const name = getExercise(exId)?.name ?? 'this exercise'
+    if (confirm(`Remove ${name} from this day? Your logged sessions stay in History.`)) {
+      hideExercise(state.dayId, exId)
+      render()
+    }
+    return
+  }
+
+  const restore = e.target.closest('[data-restore-day]')
+  if (restore) {
+    restoreDay(state.dayId)
+    render()
+    return
+  }
+
   const del = e.target.closest('[data-delete-session]')
   if (del) {
     const date = del.dataset.deleteSession
@@ -74,6 +92,16 @@ viewEl.addEventListener('input', (e) => {
     note.textContent = ok ? 'Saved ✓' : 'Could not save — browser storage is blocked or full.'
     note.classList.toggle('error', !ok)
   }
+})
+
+viewEl.addEventListener('submit', (e) => {
+  if (e.target.id !== 'add-exercise') return
+  e.preventDefault()
+  const form = new FormData(e.target)
+  const name = String(form.get('name')).trim()
+  if (!name) return
+  addExercise(state.dayId, name, form.get('type'))
+  render()
 })
 
 viewEl.addEventListener('change', (e) => {

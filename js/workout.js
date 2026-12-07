@@ -1,5 +1,5 @@
-import { DAYS, EXERCISES } from './data.js'
-import { getSets, lastSession, today } from './store.js'
+import { DAYS } from './data.js'
+import { getSets, lastSession, today, getExercise, dayExercises, hiddenCount } from './store.js'
 import { niceDate, setText, escapeHtml } from './format.js'
 
 const TYPE_LABEL = {
@@ -20,6 +20,7 @@ function dayTabs(state) {
 }
 
 function formTips(ex) {
+  if (!ex.tips?.length) return ''
   return `
     <details class="tips">
       <summary>Form tips</summary>
@@ -54,7 +55,7 @@ function lastTime(exId, ex, date) {
 }
 
 function exerciseCard(exId, index, state) {
-  const ex = EXERCISES[exId]
+  const ex = getExercise(exId)
   const saved = getSets(state.date, exId)
   const extra = state.extraSets[exId] ?? 0
   const count = Math.max(MIN_SETS, saved.length) + extra
@@ -62,24 +63,46 @@ function exerciseCard(exId, index, state) {
   return `
     <article class="card">
       <div class="card-head">
-        <h3><span class="num">${index + 1}</span>${ex.name}</h3>
+        <h3><span class="num">${index + 1}</span>${escapeHtml(ex.name)}</h3>
         <span class="tag">${TYPE_LABEL[ex.type]}</span>
       </div>
       ${lastTime(exId, ex, state.date)}
       <div class="sets">${rows}</div>
-      <button class="link" data-add-set="${exId}">+ Add set</button>
+      <div class="card-actions">
+        <button class="link" data-add-set="${exId}">+ Add set</button>
+        <button class="danger" data-remove-ex="${exId}">Remove</button>
+      </div>
       ${formTips(ex)}
     </article>`
 }
 
+function addExerciseForm(dayId) {
+  const hidden = hiddenCount(dayId)
+  return `
+    <form class="card add-form" id="add-exercise">
+      <h3>Add your own exercise</h3>
+      <div class="add-row">
+        <input class="select" name="name" maxlength="40" placeholder="Exercise name" required />
+        <select class="select" name="type">
+          <option value="weight">Weight × Reps</option>
+          <option value="reps">Reps only</option>
+          <option value="time">Timed (sec)</option>
+        </select>
+        <button class="primary" type="submit">Add</button>
+      </div>
+    </form>
+    ${hidden ? `<button class="link" data-restore-day="${dayId}">Bring back ${hidden} removed exercise${hidden === 1 ? '' : 's'}</button>` : ''}`
+}
+
 export function workoutView(state) {
   const day = DAYS.find((d) => d.id === state.dayId)
+  const exercises = dayExercises(day.id)
   return `
     ${dayTabs(state)}
     <div class="day-head">
       <div>
         <h2>Day ${day.id} · ${day.name}</h2>
-        <p class="muted">${day.focus} · ${day.exercises.length} exercises</p>
+        <p class="muted">${day.focus} · ${exercises.length} exercises</p>
       </div>
       <label class="date">
         <span>Workout date</span>
@@ -87,5 +110,6 @@ export function workoutView(state) {
       </label>
     </div>
     <p class="save-note" id="save-note">Entries save automatically as you type.</p>
-    <div class="cards">${day.exercises.map((id, i) => exerciseCard(id, i, state)).join('')}</div>`
+    <div class="cards">${exercises.map((id, i) => exerciseCard(id, i, state)).join('')}</div>
+    ${addExerciseForm(day.id)}`
 }
