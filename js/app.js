@@ -1,4 +1,4 @@
-import { DAYS } from './data.js'
+import { workoutView } from './workout.js'
 
 const state = {
   view: 'workout',
@@ -8,27 +8,8 @@ const state = {
 const viewEl = document.getElementById('view')
 const navEl = document.getElementById('nav')
 
-function dayTabs() {
-  return `<div class="days">${DAYS.map(
-    (d) => `
-      <button class="day ${d.id === state.dayId ? 'active' : ''}" data-day="${d.id}">
-        <small>Day ${d.id}</small><strong>${d.name}</strong>
-      </button>`,
-  ).join('')}</div>`
-}
-
-function workoutView() {
-  const day = DAYS.find((d) => d.id === state.dayId)
-  return `
-    ${dayTabs()}
-    <div class="day-head">
-      <h2>Day ${day.id} · ${day.name}</h2>
-      <p class="muted">${day.focus}</p>
-    </div>`
-}
-
 const views = {
-  workout: workoutView,
+  workout: () => workoutView(state),
   history: () => `<p class="muted">Your past sessions will show here.</p>`,
   progress: () => `<p class="muted">Your progress charts will show here.</p>`,
 }
