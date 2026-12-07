@@ -529,3 +529,9 @@ button {
 .ghost:hover {
   border-color: var(--muted);
 }
+
+/* Empty boxes show a faint 0 so it is not mistaken for a saved value */
+.box input::placeholder {
+  color: var(--line);
+  font-weight: 400;
+}
