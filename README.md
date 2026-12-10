@@ -1,54 +1,124 @@
-# Gym Tracker
+<div align="center">
 
-A simple website to log gym workouts and see progress over time. It is modelled on a paper gym card: six training days, each with a list of exercises and boxes for weight and reps per set.
+# 🏋️ Gym Tracker
 
-## Features
+### Your paper gym card, but smarter.
 
-- **Six workout days** — Chest, Back, Shoulder, Legs, Arms and Core, each with its recommended exercises.
-- **Form demo** — an animated start-to-end photo of the correct form beside every exercise.
-- **Target muscles** — a front and back body diagram that highlights the muscles each exercise works.
-- **Form tips** — step-by-step cues and the most common mistake for every exercise.
-- **Log weight and reps** — per set, for any date. Entries save automatically.
-- **Last-time hint** — each exercise shows what you lifted in the previous session.
-- **History** — every past session with its sets.
-- **Progress** — a chart and stats (latest, best, change since first) per exercise.
-- **Your own exercises** — add exercises to a day or remove the ones you skip.
-- **Backup** — download your data as a file and restore it on another device.
+Pick your day, follow the correct form, log your weights and watch yourself get stronger.
 
-## How data is stored
+<br />
 
-Everything is saved in the browser's `localStorage` on your device. There is no server, account or database, so the site costs nothing to run. Use the Backup section on the History page to keep a copy or move to another device.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-## Credits
+![Dependencies](https://img.shields.io/badge/dependencies-0-a3e635?style=flat-square)
+![Build step](https://img.shields.io/badge/build_step-none-a3e635?style=flat-square)
+![Running cost](https://img.shields.io/badge/running_cost-%E2%82%B90-a3e635?style=flat-square)
+![Data](https://img.shields.io/badge/your_data-stays_on_your_device-22d3ee?style=flat-square)
+![Exercises](https://img.shields.io/badge/exercises-35-f472b6?style=flat-square)
 
-Exercise demo photos are from the public-domain [free-exercise-db](https://github.com/yuhonas/free-exercise-db) project and load from the jsDelivr CDN, so they need an internet connection.
+<br />
 
-## Run locally
+<img src="docs/workout.jpg" alt="Workout page showing Squats with a form demo, target muscles, set boxes and form tips" width="85%" />
 
-The site is plain HTML, CSS and JavaScript with no dependencies and no build step. Serve the folder with any static server, for example:
+</div>
 
-```
+<br />
+
+## ✨ What it does
+
+| | Feature | What you get |
+|:-:|---|---|
+| 📅 | **Six workout days** | Chest, Back, Shoulder, Legs, Arms and Core, each with its recommended exercises |
+| 🎬 | **Form demo** | Press **Play** to see the movement from start to end position |
+| 💪 | **Target muscles** | A front and back body diagram lights up the muscles each exercise works |
+| 📝 | **Form tips** | Three simple cues and the most common mistake to avoid |
+| ⚖️ | **Log weight and reps** | Per set, for any date. Entries save as you type |
+| ⏮️ | **Last-time hint** | Every exercise shows what you lifted in your previous session |
+| 🗂️ | **History** | Every past session with all its sets |
+| 📈 | **Progress** | A chart plus latest, best and change-since-first for each exercise |
+| ➕ | **Your own exercises** | Add exercises to a day, or remove the ones you skip |
+| 💾 | **Backup** | Download your data as a file and restore it on another device |
+
+<br />
+
+## 📈 See your progress
+
+<div align="center">
+<img src="docs/progress.jpg" alt="Progress page showing a rising chart of Squat weight across five sessions" width="85%" />
+</div>
+
+<br />
+
+## 🗓️ The weekly split
+
+| Day | Focus | Exercises |
+|:-:|---|---|
+| 🔴 **1** | **Chest** & Triceps | D/B Incline Press · D/B Bench Press · Pec-Dec Fly · M/C Chest Press · Cable Push Down · Cable Overhead Extension |
+| 🟠 **2** | **Back** & Rear Delts | Lat Pulldown · Seated Cable Row · Bent-Over Barbell Row · One-Arm D/B Row · Face Pull · Back Extension |
+| 🟡 **3** | **Shoulders** & Traps | D/B Shoulder Press · M/C Shoulder Press · D/B Lateral Raise · D/B Front Raise · Reverse Pec-Dec Fly · D/B Shrug |
+| 🟢 **4** | **Legs** | Squats · Walking Lunges · Leg Press · Leg Extension · Leg Curl · Calf Raise |
+| 🔵 **5** | **Arms** | Cable Bicep Curl · M/C Preacher Curl · Cable Reverse Curl · D/B Double Arm Extension · Cable Push Down · Skull Crushers |
+| 🟣 **6** | **Core** | Warm Up · Plank · Leg Raise · Russian Twist · Mountain Climber · Side Plank |
+
+<br />
+
+## 🔒 Where your data lives
+
+Everything is saved in your browser's `localStorage`, on your own device.
+
+- 🚫 No account, no server, no database
+- 💸 Nothing to pay for, ever
+- 📦 Moving to a new phone? Use **Backup** on the History page
+
+<br />
+
+## 🚀 Run it locally
+
+No install and no build step. Serve the folder with any static server:
+
+```bash
 python -m http.server 5180
 ```
 
-Then open http://localhost:5180.
+Then open **http://localhost:5180**
 
-## Deploy
+To put it online, import this repository on [Vercel](https://vercel.com) or turn on GitHub Pages. It deploys as a plain static site with no settings.
 
-Import the repository on [Vercel](https://vercel.com) (or enable GitHub Pages) and deploy it as a static site. No build command or settings are needed.
+<br />
 
-## Project structure
+## 🧩 How it is built
 
 ```
 index.html        page shell
 css/style.css     all styles
-js/data.js        days, exercises and form tips
-js/store.js       saving and reading data (localStorage)
-js/workout.js     workout page
-js/media.js       form demo photos
-js/muscles.js     target muscle diagram
-js/history.js     history page and backup
-js/progress.js    progress page and chart
-js/format.js      date and text helpers
-js/app.js         navigation and event handling
+js/
+├── data.js       days, exercises, form tips and target muscles
+├── store.js      saving and reading data (localStorage)
+├── workout.js    workout page
+├── media.js      form demo photos
+├── muscles.js    target muscle diagram
+├── history.js    history page and backup
+├── progress.js   progress page and chart
+├── format.js     date and text helpers
+└── app.js        navigation and event handling
 ```
+
+The progress chart and the muscle diagram are hand-drawn SVG, so the site needs no libraries at all.
+
+<br />
+
+## 🙏 Credits
+
+Exercise demo photos come from the public-domain [free-exercise-db](https://github.com/yuhonas/free-exercise-db) project and load from the jsDelivr CDN, so they need an internet connection.
+
+<br />
+
+<div align="center">
+
+**Made with 💚 by [Khushi Yadav](https://github.com/khushiYadav-01)**
+
+*Train hard. Track harder.*
+
+</div>
