@@ -76,10 +76,10 @@ Everything is saved in your browser's `localStorage`, on your own device.
 
 ## 🚀 Run it locally
 
-No install and no build step. Serve the folder with any static server:
+No install and no build step. Start the small preview server that comes with the project:
 
 ```bash
-python -m http.server 5180
+python serve.py
 ```
 
 Then open **http://localhost:5180**
