@@ -115,6 +115,12 @@ Exercise demo photos come from the public-domain [free-exercise-db](https://gith
 
 <br />
 
+## 📄 License
+
+Released under the [MIT License](LICENSE). You are free to use, change and share this code.
+
+<br />
+
 <div align="center">
 
 **Made with 💚 by [Khushi Yadav](https://github.com/khushiYadav-01)**
