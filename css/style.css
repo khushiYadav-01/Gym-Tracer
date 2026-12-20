@@ -713,3 +713,154 @@ button {
 .muscle-text p {
   overflow: hidden;
 }
+
+/* ---------- History calendar ---------- */
+.calendar {
+  margin-top: 12px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.cal-head h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.cal-head p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.cal-nav {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cal-nav:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cal-nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-week {
+  margin-bottom: 6px;
+  color: var(--dim);
+  font-size: 11px;
+  text-align: center;
+}
+
+.cal-day {
+  position: relative;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cal-day:hover:not(:disabled) {
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.cal-day:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* A day with a workout: green tint and a dot. */
+.cal-day.has {
+  background: rgba(163, 230, 53, 0.14);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cal-day.has::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cal-day.today {
+  border-color: var(--dim);
+}
+
+.cal-day.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.cal-day.selected::after {
+  background: var(--accent-ink);
+}
+
+.cal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.cal-foot .link {
+  margin-top: 0;
+}
+
+.cal-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.cal-key i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.empty-day {
+  text-align: center;
+  border-style: dashed;
+}
+
+.empty-day h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.empty-day p {
+  margin: 4px 0 12px;
+}

@@ -1,5 +1,5 @@
 import { workoutView } from './workout.js'
-import { historyView } from './history.js'
+import { historyView, historySelection, shiftMonth } from './history.js'
 import { progressView } from './progress.js'
 import {
   setValue,
@@ -21,6 +21,8 @@ const state = {
   date: today(),
   extraSets: {}, // extra empty set rows added with "+ Add set", per exercise
   progressEx: null, // exercise shown on the Progress page
+  historyDate: null, // date picked on the History calendar (null = latest workout)
+  historyMonth: null, // month the History calendar is showing
 }
 
 const viewEl = document.getElementById('view')
@@ -28,7 +30,7 @@ const navEl = document.getElementById('nav')
 
 const views = {
   workout: () => workoutView(state),
-  history: () => historyView(),
+  history: () => historyView(state),
   progress: () => progressView(state),
 }
 
@@ -89,6 +91,39 @@ viewEl.addEventListener('click', (e) => {
     return
   }
 
+  const calDate = e.target.closest('[data-cal-date]')
+  if (calDate) {
+    state.historyDate = calDate.dataset.calDate
+    state.historyMonth = state.historyDate.slice(0, 7)
+    render()
+    return
+  }
+
+  const calNav = e.target.closest('[data-cal-nav]')
+  if (calNav) {
+    state.historyMonth = shiftMonth(historySelection(state).month, Number(calNav.dataset.calNav))
+    render()
+    return
+  }
+
+  if (e.target.closest('[data-cal-today]')) {
+    state.historyDate = today()
+    state.historyMonth = today().slice(0, 7)
+    render()
+    return
+  }
+
+  // "Log a workout for this date" on an empty day opens the Workout page on that date.
+  const logDate = e.target.closest('[data-log-date]')
+  if (logDate) {
+    state.date = logDate.dataset.logDate
+    state.extraSets = {}
+    state.view = 'workout'
+    render()
+    window.scrollTo(0, 0)
+    return
+  }
+
   if (e.target.closest('[data-export]')) {
     const url = URL.createObjectURL(new Blob([exportData()], { type: 'application/json' }))
     const link = document.createElement('a')
@@ -104,6 +139,7 @@ viewEl.addEventListener('click', (e) => {
     const date = del.dataset.deleteSession
     if (confirm(`Delete the session of ${niceDate(date)}? This cannot be undone.`)) {
       deleteSession(date)
+      state.historyDate = date // stay on the same day, now shown as empty
       render()
     }
   }
@@ -145,6 +181,8 @@ async function restoreBackup(file) {
   try {
     const count = importData(await file.text())
     state.progressEx = null
+    state.historyDate = null
+    state.historyMonth = null
     render()
     showNote(`Restored ${count} session${count === 1 ? '' : 's'} from the backup.`, false)
   } catch {

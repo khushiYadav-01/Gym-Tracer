@@ -1,5 +1,5 @@
 import { DAYS } from './data.js'
-import { sessionDates, getSession, getExercise, allDayExercises } from './store.js'
+import { sessionDates, getSession, getExercise, allDayExercises, today } from './store.js'
 import { niceDate, setText, escapeHtml } from './format.js'
 
 // Which training days a session covered, e.g. "Chest" or "Chest + Arms".
@@ -56,17 +56,81 @@ function backupCard(hasData) {
     </article>`
 }
 
-export function historyView() {
+// ---------- Calendar ----------
+
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const pad = (n) => String(n).padStart(2, '0')
+
+// Move a 'YYYY-MM' month forward or back by a number of months.
+export function shiftMonth(month, by) {
+  const [y, m] = month.split('-').map(Number)
+  const d = new Date(y, m - 1 + by, 1)
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`
+}
+
+function monthTitle(month) {
+  const [y, m] = month.split('-').map(Number)
+  return new Date(y, m - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+}
+
+// The date and month the History page shows: what the user picked,
+// otherwise the most recent workout, otherwise today.
+export function historySelection(state) {
+  const date = state.historyDate ?? sessionDates()[0] ?? today()
+  return { date, month: state.historyMonth ?? date.slice(0, 7) }
+}
+
+function calendar(month, selected, logged) {
+  const [y, m] = month.split('-').map(Number)
+  const daysInMonth = new Date(y, m, 0).getDate()
+  const blanks = (new Date(y, m - 1, 1).getDay() + 6) % 7 // weeks start on Monday
+  const now = today()
+
+  const cells = Array.from({ length: daysInMonth }, (_, i) => {
+    const date = `${month}-${pad(i + 1)}`
+    const has = logged.has(date)
+    const classes = ['cal-day', has && 'has', date === selected && 'selected', date === now && 'today'].filter(Boolean).join(' ')
+    const label = `${niceDate(date)}${has ? ', workout logged' : ''}`
+    return `<button class="${classes}" data-cal-date="${date}" aria-label="${label}" aria-pressed="${date === selected}" ${date > now ? 'disabled' : ''}>${i + 1}</button>`
+  }).join('')
+
+  const inMonth = [...logged].filter((d) => d.startsWith(month)).length
+  return `
+    <article class="card calendar">
+      <div class="cal-head">
+        <button class="cal-nav" data-cal-nav="-1" aria-label="Previous month">‹</button>
+        <div>
+          <h3>${monthTitle(month)}</h3>
+          <p class="muted">${inMonth ? plural(inMonth, 'workout') : 'No workouts'} this month</p>
+        </div>
+        <button class="cal-nav" data-cal-nav="1" aria-label="Next month" ${month >= now.slice(0, 7) ? 'disabled' : ''}>›</button>
+      </div>
+      <div class="cal-grid cal-week">${WEEKDAYS.map((d) => `<span>${d}</span>`).join('')}</div>
+      <div class="cal-grid">${'<span></span>'.repeat(blanks)}${cells}</div>
+      <div class="cal-foot">
+        <span class="cal-key"><i class="has"></i>Workout logged</span>
+        <button class="link" data-cal-today>Go to today</button>
+      </div>
+    </article>`
+}
+
+function emptyDay(date) {
+  return `
+    <article class="card empty-day">
+      <h3>${niceDate(date)}</h3>
+      <p class="muted">No workout logged on this date.</p>
+      <button class="primary" data-log-date="${date}">Log a workout for this date</button>
+    </article>`
+}
+
+export function historyView(state) {
   const dates = sessionDates()
-  if (!dates.length) {
-    return `
-      <h2 class="section-title">History</h2>
-      <div class="empty">No workouts logged yet. Enter your weights on the Workout page and they will show up here.</div>
-      ${backupCard(false)}`
-  }
+  const logged = new Set(dates)
+  const { date, month } = historySelection(state)
   return `
     <h2 class="section-title">History</h2>
-    <p class="muted">${dates.length} session${dates.length === 1 ? '' : 's'} logged</p>
-    <div class="cards" style="margin-top:12px">${dates.map(sessionCard).join('')}</div>
-    ${backupCard(true)}`
+    <p class="muted">Pick a date on the calendar to see that day's workout. ${plural(dates.length, 'session')} logged in total.</p>
+    ${calendar(month, date, logged)}
+    <div class="cards" style="margin-top:12px">${logged.has(date) ? sessionCard(date) : emptyDay(date)}</div>
+    ${backupCard(dates.length > 0)}`
 }
