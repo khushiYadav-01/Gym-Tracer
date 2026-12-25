@@ -1,0 +1,6 @@
+# Files the live site does not need
+HANDOVER.md
+README.md
+LICENSE
+serve.py
+docs

@@ -6,6 +6,8 @@
 
 Pick your day, follow the correct form, log your weights and watch yourself get stronger.
 
+### 🔗 [Open the live site](https://gym-tracker-seven-orpin.vercel.app)
+
 <br />
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
@@ -84,7 +86,7 @@ python serve.py
 
 Then open **http://localhost:5180**
 
-To put it online, import this repository on [Vercel](https://vercel.com) or turn on GitHub Pages. It deploys as a plain static site with no settings.
+The live site is hosted on [Vercel](https://vercel.com) as a plain static site with no settings: https://gym-tracker-seven-orpin.vercel.app
 
 <br />
 

@@ -11,7 +11,8 @@ A website to log gym workouts and track progress, modelled on a paper gym card (
 | **Local folder** | `C:\Users\khush\OneDrive\Desktop\Gym_Tracker` |
 | **GitHub repo** | https://github.com/khushiYadav-01/Gym-Tracer (public, branch `main`) |
 | **Owner** | Khushi Yadav (`khushiYadav-01`) |
-| **Status** | All features below are built, tested in the browser and pushed. Not deployed online yet. |
+| **Live site** | https://gym-tracker-seven-orpin.vercel.app (Vercel project `gym-tracker`) |
+| **Status** | All features below are built, tested in the browser, pushed and deployed. |
 
 The repo is named `Gym-Tracer` (not "Tracker"). That is the name the owner created; leave it unless asked.
 
@@ -125,7 +126,7 @@ Where the exercises came from: Days 1, 4, 5 and 6 follow the owner's own gym car
 
 ## 6. Known limits
 
-- **Not deployed.** It only runs on `localhost`. It can go on Vercel or GitHub Pages as a static site with no settings. The owner said "not now" when deployment was offered.
+- **Deploys are manual.** The site was deployed on 25 Dec 2026 with the Vercel CLI. The GitHub repo is not connected to Vercel, so a push does not update the live site. To publish changes run `npx vercel@latest deploy --prod --yes` in this folder (the CLI is already signed in), or connect the repo under the project's Git settings on vercel.com. `.vercelignore` keeps `HANDOVER.md`, `README.md`, `LICENSE`, `serve.py` and `docs` off the live site.
 - **Data is per browser.** The desktop-app preview pane and Chrome keep separate data. Moving data means using Backup.
 - **Demo photos are hot-linked** from the public-domain `free-exercise-db` project through the jsDelivr CDN. They need internet; if one fails to load, the demo hides itself. Only a few of the 35 photos were checked by eye against the exercise name, and machine exercises may show a different machine from the owner's gym.
 - **Custom exercises have no demo, muscle diagram or form tips.**
@@ -152,7 +153,6 @@ Where the exercises came from: Days 1, 4, 5 and 6 follow the owner's own gym car
 
 None of these were requested; they are here only as candidates.
 
-- Deploy to Vercel so it works on a phone in the gym.
 - Replace Day 2 and Day 3 with the owner's real card.
 - Copy the demo photos into the repo so they work offline.
 - Rest timer between sets.
