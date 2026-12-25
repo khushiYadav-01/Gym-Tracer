@@ -62,6 +62,8 @@ React + Vite + Tailwind + Recharts was the original plan. It was dropped because
 | `js/history.js` | 136 | History page: month calendar, selected-day session card, backup card |
 | `js/progress.js` | 142 | Progress page: exercise picker, stats, SVG line chart, session list |
 | `js/media.js` | 22 | Form demo (two photos that crossfade when Play is pressed) |
+| `js/library.js` | 82 | Exercise library: search, suggestion list, and fetching a picked exercise's form steps |
+| `data/library.json` | | 873 exercises (id, name, target, assist, type, equipment), built by `tools/build_library.py` |
 | `js/muscles.js` | 89 | Front/back body SVG that highlights target and assisting muscles |
 | `js/format.js` | 25 | `niceDate`, `setText`, `escapeHtml` |
 | `serve.py` | 24 | Local preview server (no caching) |
@@ -96,7 +98,8 @@ One `localStorage` key, `gym-tracker-v1`:
 ```js
 {
   logs:   { 'YYYY-MM-DD': { exerciseId: [{ w: '5', r: '12' }, ...] } },
-  custom: { exerciseId: { name, type, unit?, dayId } },   // exercises the user added
+  custom: { exerciseId: { name, type, unit?, dayId,       // exercises the user added
+            demo?, target?, assist?, tips? } },           // extra fields when picked from the library
   hidden: { dayId: [exerciseId, ...] }                    // exercises removed from a day
 }
 ```
@@ -119,7 +122,7 @@ One `localStorage` key, `gym-tracker-v1`:
 | Target-muscle body diagram (target = lime, assist = dark green) | `muscles.js` |
 | History as a month calendar; pick a date to see that day's workout; empty days offer "Log a workout for this date" | `history.js` |
 | Progress chart and stats per exercise | `progress.js` |
-| Add your own exercises; remove and bring back exercises | `workout.js`, `store.js` |
+| Add an exercise by searching the library (photo, target muscles and form steps come with it) or by typing your own name; remove and bring back exercises | `library.js`, `workout.js`, `app.js`, `store.js` |
 | Backup: download and restore a JSON file | `history.js`, `store.js` |
 
 Where the exercises came from: Days 1, 4, 5 and 6 follow the owner's own gym card. Day 2 (Back) and Day 3 (Shoulder) are a standard routine, because photos of those two cards were never provided. If the owner sends them, update `DAYS` in `data.js`.
@@ -129,7 +132,8 @@ Where the exercises came from: Days 1, 4, 5 and 6 follow the owner's own gym car
 - **Deploys are manual.** The site was deployed on 25 Dec 2026 with the Vercel CLI. The GitHub repo is not connected to Vercel, so a push does not update the live site. To publish changes run `npx vercel@latest deploy --prod --yes` in this folder (the CLI is already signed in), or connect the repo under the project's Git settings on vercel.com. `.vercelignore` keeps `HANDOVER.md`, `README.md`, `LICENSE`, `serve.py` and `docs` off the live site.
 - **Data is per browser.** The desktop-app preview pane and Chrome keep separate data. Moving data means using Backup.
 - **Demo photos are hot-linked** from the public-domain `free-exercise-db` project through the jsDelivr CDN. They need internet; if one fails to load, the demo hides itself. Only a few of the 35 photos were checked by eye against the exercise name, and machine exercises may show a different machine from the owner's gym.
-- **Custom exercises have no demo, muscle diagram or form tips.**
+- **Only library exercises get a demo, muscle diagram and form steps.** An exercise added with a typed name that is not picked from the list has none. Library steps are the database's own English text (longer than the hand-written tips) and have no "Avoid" line. They are downloaded once when the exercise is added and saved with it; if that download fails, the exercise is added without steps. Exercises added before this feature stay plain.
+- **The library decides the logging type by guess** (stretching and cardio = timed, body-weight = reps, the rest = weight). The user can change it in the dropdown before pressing Add.
 - **Progress charts one number per session:** heaviest weight, most reps, or longest hold. There is no volume or estimated 1-rep-max view.
 - **No automated tests.** Everything was checked by hand in the browser.
 

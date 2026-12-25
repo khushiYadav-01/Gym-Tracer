@@ -2,12 +2,14 @@
 //
 // Shape: {
 //   logs:   { 'YYYY-MM-DD': { exerciseId: [{ w: '5', r: '12' }, ...] } },
-//   custom: { exerciseId: { name, type, unit, dayId } },   exercises you added
+//   custom: { exerciseId: { name, type, unit, dayId } },   exercises you added; ones picked from
+//                                                          the library also have demo, target, assist, tips
 //   hidden: { dayId: [exerciseId, ...] },                  exercises you removed from a day
 // }
 // For 'reps' and 'time' exercises only `r` is used (reps, seconds or minutes).
 
 import { DAYS, EXERCISES } from './data.js'
+import { MUSCLE_NAMES } from './muscles.js'
 
 const KEY = 'gym-tracker-v1'
 
@@ -123,9 +125,24 @@ export function hiddenCount(dayId) {
   return (data.hidden[dayId] ?? []).length
 }
 
-export function addExercise(dayId, name, type) {
+// The extra fields of an exercise picked from the library, checked before they are saved
+// (they come from the library file or from a backup file, not from this code).
+function libraryFields(ex) {
+  if (typeof ex?.demo !== 'string' || !/^[\w-]{1,80}$/.test(ex.demo)) return {}
+  const muscles = (keys) => (Array.isArray(keys) ? keys.filter((k) => Object.hasOwn(MUSCLE_NAMES, k)) : [])
+  const tips = Array.isArray(ex.tips) ? ex.tips.filter((t) => typeof t === 'string' && t.trim()) : []
+  return {
+    demo: ex.demo,
+    target: muscles(ex.target),
+    assist: muscles(ex.assist),
+    tips: tips.slice(0, 8).map((t) => t.trim().slice(0, 500)),
+  }
+}
+
+// `details` is only given for an exercise picked from the library.
+export function addExercise(dayId, name, type, details = {}) {
   const id = `custom-${Date.now().toString(36)}`
-  data.custom[id] = { name, type, dayId, ...(type === 'time' ? { unit: 'sec' } : {}) }
+  data.custom[id] = { name, type, dayId, ...(type === 'time' ? { unit: 'sec' } : {}), ...libraryFields(details) }
   persist()
   return id
 }
@@ -170,7 +187,7 @@ export function importData(text) {
   for (const [id, ex] of Object.entries(input.custom ?? {})) {
     const dayId = Number(ex?.dayId)
     if (typeof ex?.name !== 'string' || !['weight', 'reps', 'time'].includes(ex.type) || !DAYS.some((d) => d.id === dayId)) continue
-    custom[id] = { name: ex.name.slice(0, 40), type: ex.type, dayId, ...(ex.type === 'time' ? { unit: 'sec' } : {}) }
+    custom[id] = { name: ex.name.slice(0, 60), type: ex.type, dayId, ...(ex.type === 'time' ? { unit: 'sec' } : {}), ...libraryFields(ex) }
   }
 
   const hidden = {}

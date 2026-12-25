@@ -21,13 +21,16 @@ function dayTabs(state) {
   ).join('')}</div>`
 }
 
-function formTips(ex) {
+// Built-in exercises have short hand-written tips. Exercises picked from the library
+// carry the library's own steps, which are outside text and so are escaped.
+function formTips(ex, fromLibrary) {
   if (!ex.tips?.length) return ''
+  const steps = ex.tips.map((t) => `<li>${fromLibrary ? escapeHtml(t) : t}</li>`).join('')
   return `
     <details class="tips">
-      <summary>Form tips</summary>
-      <ol>${ex.tips.map((t) => `<li>${t}</li>`).join('')}</ol>
-      <p class="avoid"><strong>Avoid:</strong> ${ex.avoid}</p>
+      <summary>${fromLibrary ? 'How to do it' : 'Form tips'}</summary>
+      <ol>${steps}</ol>
+      ${ex.avoid ? `<p class="avoid"><strong>Avoid:</strong> ${ex.avoid}</p>` : ''}
     </details>`
 }
 
@@ -78,7 +81,7 @@ function exerciseCard(exId, index, state) {
             <button class="link" data-add-set="${exId}">+ Add set</button>
             <button class="danger" data-remove-ex="${exId}">Remove</button>
           </div>
-          ${formTips(ex)}
+          ${formTips(ex, exId.startsWith('custom-'))}
         </div>
       </div>
     </article>`
@@ -88,9 +91,11 @@ function addExerciseForm(dayId) {
   const hidden = hiddenCount(dayId)
   return `
     <form class="card add-form" id="add-exercise">
-      <h3>Add your own exercise</h3>
+      <h3>Add an exercise</h3>
+      <p class="add-help">Type a name and pick it from the list to get its photo, target muscles and form steps. Not in the list? Just type your own name.</p>
+      <input type="hidden" name="lib" />
       <div class="add-row">
-        <input class="select" name="name" maxlength="40" placeholder="Exercise name" required />
+        <input class="select" name="name" maxlength="60" placeholder="Search, e.g. hammer curl" autocomplete="off" required />
         <select class="select" name="type">
           <option value="weight">Weight × Reps</option>
           <option value="reps">Reps only</option>
@@ -98,6 +103,8 @@ function addExerciseForm(dayId) {
         </select>
         <button class="primary" type="submit">Add</button>
       </div>
+      <div class="suggestions" id="lib-suggestions" hidden></div>
+      <p class="add-note" id="lib-note" hidden></p>
     </form>
     ${hidden ? `<button class="link" data-restore-day="${dayId}">Bring back ${hidden} removed exercise${hidden === 1 ? '' : 's'}</button>` : ''}`
 }

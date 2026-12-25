@@ -40,7 +40,7 @@ Pick your day, follow the correct form, log your weights and watch yourself get 
 | ⏮️ | **Last-time hint** | Every exercise shows what you lifted in your previous session |
 | 🗓️ | **History calendar** | Pick any date on a calendar to see that day's workout. Workout days are marked |
 | 📈 | **Progress** | A chart plus latest, best and change-since-first for each exercise |
-| ➕ | **Your own exercises** | Add exercises to a day, or remove the ones you skip |
+| ➕ | **Exercise library** | Search 870+ exercises and add one with its photo, target muscles and form steps, or type your own; remove the ones you skip |
 | 💾 | **Backup** | Download your data as a file and restore it on another device |
 
 <br />

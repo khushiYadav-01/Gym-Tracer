@@ -14,6 +14,7 @@ import {
   sessionDates,
 } from './store.js'
 import { niceDate } from './format.js'
+import { loadLibrary, searchLibrary, libraryExercise, suggestionList, libraryDetails } from './library.js'
 
 const state = {
   view: 'workout',
@@ -62,6 +63,22 @@ viewEl.addEventListener('click', (e) => {
     const playing = play.closest('.demo').classList.toggle('playing')
     play.textContent = playing ? '❚❚ Pause' : '▶ Play'
     play.setAttribute('aria-pressed', String(playing))
+    return
+  }
+
+  // Picking an exercise from the library list fills the add-exercise form.
+  const pick = e.target.closest('[data-lib-pick]')
+  if (pick) {
+    const row = libraryExercise(pick.dataset.libPick)
+    const form = pick.closest('form')
+    if (!row || !form) return
+    form.elements.name.value = row.name
+    form.elements.lib.value = row.id
+    form.elements.type.value = row.type
+    showSuggestions(form, '')
+    const note = form.querySelector('#lib-note')
+    note.textContent = 'Photo, target muscles and form steps will be added with it.'
+    note.hidden = false
     return
   }
 
@@ -145,8 +162,34 @@ viewEl.addEventListener('click', (e) => {
   }
 })
 
+// The list of library exercises under the name box. It is updated in place,
+// because redrawing the page would take the cursor out of the box.
+function showSuggestions(form, query) {
+  const box = form.querySelector('#lib-suggestions')
+  const rows = searchLibrary(query)
+  box.innerHTML = suggestionList(rows)
+  box.hidden = rows.length === 0
+}
+
+// Fetch the library the first time the name box is used.
+viewEl.addEventListener('focusin', (e) => {
+  if (e.target.closest('#add-exercise')) loadLibrary()
+})
+
 // Save each weight / reps box as it is typed, without redrawing the page.
 viewEl.addEventListener('input', (e) => {
+  const nameBox = e.target.closest('#add-exercise input[name="name"]')
+  if (nameBox) {
+    // Typing after a pick means the name is the user's own again.
+    nameBox.form.elements.lib.value = ''
+    nameBox.form.querySelector('#lib-note').hidden = true
+    const typed = nameBox.value
+    loadLibrary().then(() => {
+      if (nameBox.isConnected && nameBox.value === typed) showSuggestions(nameBox.form, typed)
+    })
+    return
+  }
+
   const input = e.target.closest('input[data-ex]')
   if (!input) return
   const value = input.value.trim()
@@ -159,13 +202,23 @@ viewEl.addEventListener('input', (e) => {
   }
 })
 
-viewEl.addEventListener('submit', (e) => {
+viewEl.addEventListener('submit', async (e) => {
   if (e.target.id !== 'add-exercise') return
   e.preventDefault()
   const form = new FormData(e.target)
   const name = String(form.get('name')).trim()
   if (!name) return
-  addExercise(state.dayId, name, form.get('type'))
+  const dayId = state.dayId
+  const button = e.target.querySelector('button[type="submit"]')
+  if (button.disabled) return
+  let details = {}
+  if (form.get('lib')) {
+    // The form steps are downloaded before the exercise is saved.
+    button.disabled = true
+    button.textContent = 'Adding…'
+    details = await libraryDetails(String(form.get('lib')))
+  }
+  addExercise(dayId, name, form.get('type'), details)
   render()
 })
 

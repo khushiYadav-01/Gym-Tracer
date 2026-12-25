@@ -16,6 +16,11 @@ export const MUSCLE_NAMES = {
   triceps: 'Triceps',
   glutes: 'Glutes',
   hamstrings: 'Hamstrings',
+  // Only exercises picked from the library use the four below.
+  midBack: 'Middle Back',
+  adductors: 'Inner Thigh',
+  abductors: 'Outer Hip',
+  neck: 'Neck',
 }
 
 // Shapes are drawn for the left figure (front view) and shifted right for the back view.
@@ -32,12 +37,16 @@ const FRONT = {
   forearms: oval(28.5, 79, 4.2, 11.5),
   quads: oval(7.5, 107, 7.5, 20),
   calves: oval(7.5, 149, 5, 14),
+  adductors: oval(3.2, 101, 2.8, 12),
+  abductors: oval(13.5, 86, 3, 7),
 }
 
 const BACK = {
+  neck: `<rect x="46" y="21" width="8" height="8" rx="2"/>`,
   traps: `<path d="M38 28 L62 28 L57 44 L50 50 L43 44 Z"/>`,
   rearDelts: oval(20, 37, 8, 7.5),
   lats: `<path d="M36.5 43 L48.5 52 L48.5 68 L39.5 65 Z"/><path d="M63.5 43 L51.5 52 L51.5 68 L60.5 65 Z"/>`,
+  midBack: `<rect x="44.5" y="45" width="11" height="22" rx="3"/>`,
   lowerBack: `<rect x="42" y="69" width="16" height="9" rx="3"/>`,
   triceps: oval(25, 55, 5.2, 10.5),
   forearms: oval(28.5, 79, 4.2, 11.5),
@@ -58,7 +67,7 @@ const BODY = `
 function figure(parts, ex, offset, label) {
   const muscles = Object.entries(parts)
     .map(([key, shape]) => {
-      const cls = ex.target.includes(key) ? 'target' : ex.assist.includes(key) ? 'assist' : ''
+      const cls = ex.target.includes(key) ? 'target' : assist(ex).includes(key) ? 'assist' : ''
       return `<g class="muscle ${cls}">${shape}</g>`
     })
     .join('')
@@ -70,11 +79,12 @@ function figure(parts, ex, offset, label) {
     </g>`
 }
 
+const assist = (ex) => ex.assist ?? []
 const list = (keys) => keys.map((k) => MUSCLE_NAMES[k]).join(', ')
 
 export function muscleMap(ex) {
   if (!ex.target?.length) return ''
-  const label = `Target muscles: ${list(ex.target)}${ex.assist.length ? `. Also works: ${list(ex.assist)}` : ''}`
+  const label = `Target muscles: ${list(ex.target)}${assist(ex).length ? `. Also works: ${list(assist(ex))}` : ''}`
   return `
     <div class="muscles">
       <svg viewBox="0 0 200 188" role="img" aria-label="${label}">
@@ -83,7 +93,7 @@ export function muscleMap(ex) {
       </svg>
       <div class="muscle-text">
         <p><span class="dot target"></span><strong>Target</strong>${list(ex.target)}</p>
-        ${ex.assist.length ? `<p><span class="dot assist"></span><strong>Also works</strong>${list(ex.assist)}</p>` : ''}
+        ${assist(ex).length ? `<p><span class="dot assist"></span><strong>Also works</strong>${list(assist(ex))}</p>` : ''}
       </div>
     </div>`
 }

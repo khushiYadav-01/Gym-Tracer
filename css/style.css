@@ -935,3 +935,66 @@ button {
 .session-table td.none {
   color: var(--line);
 }
+
+/* ---------- Exercise library search (add-exercise form) ---------- */
+.add-help {
+  margin: -4px 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.suggestions {
+  display: grid;
+  margin-top: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.suggestion {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--card-2);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestion:last-child {
+  border-bottom: 0;
+}
+
+.suggestion:hover,
+.suggestion:focus-visible {
+  background: var(--card-2);
+}
+
+.suggestion strong {
+  display: block;
+  font-size: 14px;
+}
+
+.suggestion small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.add-note {
+  margin: 8px 0 0;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.suggestions[hidden] {
+  display: none;
+}
