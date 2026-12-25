@@ -1,6 +1,6 @@
 import { DAYS } from './data.js'
 import { sessionDates, getSession, getExercise, allDayExercises, today } from './store.js'
-import { niceDate, setText, escapeHtml } from './format.js'
+import { niceDate, escapeHtml } from './format.js'
 
 // Which training days a session covered, e.g. "Chest" or "Chest + Arms".
 function dayNames(entries) {
@@ -15,14 +15,25 @@ function dayNames(entries) {
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
 
+// One set in the table: the main number on top, the detail under it.
+// Weight exercises show "5 kg" over "12 reps", like the Wt. / Reps boxes on a gym card.
+function setCell(ex, set) {
+  if (!set) return '<td class="none">–</td>'
+  if (ex.type === 'time') return `<td><strong>${set.r}</strong><small>${ex.unit}</small></td>`
+  if (ex.type === 'reps' || !set.w) return `<td><strong>${set.r}</strong><small>reps</small></td>`
+  return `<td><strong>${set.w} kg</strong><small>${set.r ? `${set.r} reps` : '&nbsp;'}</small></td>`
+}
+
 function sessionCard(date) {
-  const entries = getSession(date)
+  const entries = getSession(date).filter((e) => getExercise(e.exId))
   const setCount = entries.reduce((n, e) => n + e.sets.length, 0)
+  const columns = Math.max(3, ...entries.map((e) => e.sets.length))
+  const head = Array.from({ length: columns }, (_, i) => `<th scope="col">Set ${i + 1}</th>`).join('')
   const rows = entries
     .map(({ exId, sets }) => {
       const ex = getExercise(exId)
-      if (!ex) return ''
-      return `<li><span>${escapeHtml(ex.name)}</span><span>${sets.map((s) => setText(ex, s)).join(' · ')}</span></li>`
+      const cells = Array.from({ length: columns }, (_, i) => setCell(ex, sets[i])).join('')
+      return `<tr><th scope="row">${escapeHtml(ex.name)}</th>${cells}</tr>`
     })
     .join('')
   return `
@@ -34,7 +45,12 @@ function sessionCard(date) {
         </div>
         <span class="tag">${plural(entries.length, 'exercise')} · ${plural(setCount, 'set')}</span>
       </div>
-      <ul class="rows">${rows}</ul>
+      <div class="table-scroll">
+        <table class="session-table">
+          <thead><tr><th scope="col">Exercise</th>${head}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
       <button class="danger" data-delete-session="${date}">Delete this session</button>
     </article>`
 }
